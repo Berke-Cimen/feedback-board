@@ -30,4 +30,5 @@ jobs:
           APP_ENV: test
           DEBUG: "false"
           SECRET_KEY: ci-test-secret-key
-        run: pytest -q
+          PYTHONPATH: .
+        run: python -m pytest -q
