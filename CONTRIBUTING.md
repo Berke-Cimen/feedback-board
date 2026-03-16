@@ -5,7 +5,7 @@ Feedback Board projesine katkıda bulunmak istediğiniz için teşekkürler! Bu 
 ## 🚀 Hızlı Başlangıç
 
 1. Bu repository'yi **fork** edin
-2. Yerel makinenize klonlayın: `git clone https://github.com/KULLANICI/feedback-board.git`
+2. Yerel makinenize klonlayın: `git clone https://github.com/Berke-Cimen/feedback-board.git`
 3. Yeni bir branch oluşturun: `git checkout -b feature/özellik-adı`
 4. Geliştirme ortamını kurun (bkz: [README.md](README.md))
 5. Değişikliklerinizi yapın

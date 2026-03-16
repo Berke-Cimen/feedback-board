@@ -146,7 +146,7 @@ feedback-board/
 ### 1. Projeyi Klonlayın
 
 ```bash
-git clone https://github.com/kullanici-adiniz/feedback-board.git
+git clone https://github.com/Berke-Cimen/feedback-board.git
 cd feedback-board
 ```
 
@@ -546,7 +546,7 @@ Her türlü katkıya açığız! 🎉
 
 ```bash
 # 1. Fork + clone
-git clone https://github.com/KULLANICI/feedback-board.git
+git clone https://github.com/Berke-Cimen/feedback-board.git
 cd feedback-board
 
 # 2. Sanal ortam
@@ -581,6 +581,6 @@ Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır. Özgürce kullanab
 
 **⭐ Projeyi beğendiyseniz yıldız vermeyi unutmayın!**
 
-[Hata Bildir](https://github.com/kullanici-adiniz/feedback-board/issues) · [Özellik İste](https://github.com/kullanici-adiniz/feedback-board/issues) · [Tartışma](https://github.com/kullanici-adiniz/feedback-board/discussions)
+[Hata Bildir](https://github.com/Berke-Cimen/feedback-board/issues) · [Özellik İste](https://github.com/Berke-Cimen/feedback-board/issues) · [Tartışma](https://github.com/Berke-Cimen/feedback-board/discussions)
 
 </div>
