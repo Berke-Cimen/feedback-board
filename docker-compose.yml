@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: feedback_board
+      POSTGRES_USER: feedback_user
+      POSTGRES_PASSWORD: feedback_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U feedback_user -d feedback_board"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      APP_NAME: Feedback Board
+      DATABASE_URL: postgresql+psycopg://feedback_user:feedback_pass@db:5432/feedback_board
+      SECRET_KEY: change-this-secret-before-production
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
+      CORS_ORIGINS: '["http://localhost:8000"]'
+      CORS_ALLOW_METHODS: '["GET","POST","PUT","DELETE","OPTIONS"]'
+      CORS_ALLOW_HEADERS: '["Authorization","Content-Type"]'
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:
