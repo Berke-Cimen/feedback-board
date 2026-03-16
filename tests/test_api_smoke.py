@@ -76,6 +76,20 @@ def test_health_endpoint(client: TestClient) -> None:
     assert body["status"] == "healthy"
 
 
+def test_root_serves_landing_page(client: TestClient) -> None:
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "Dashboard'a Git" in response.text
+    assert "landing" in response.text.lower()
+
+
+def test_dashboard_route_serves_board_ui(client: TestClient) -> None:
+    response = client.get("/dashboard")
+    assert response.status_code == 200
+    assert "Yeni Geri Bildirim" in response.text
+    assert "kanbanBoard" in response.text
+
+
 def test_auth_feedback_and_vote_toggle_flow(client: TestClient) -> None:
     register_data = _register_user(client)
     token = register_data["access_token"]

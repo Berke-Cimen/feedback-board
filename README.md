@@ -129,8 +129,9 @@ feedback-board/
 │       ├── auth.py              ← JWT + bcrypt işlemleri
 │       └── feedback.py          ← CRUD + vote toggle + sıralama
 │
-└── 📁 frontend/                 ← Frontend (tek sayfa)
-    └── index.html               ← Kanban board UI
+└── 📁 frontend/                 ← Frontend
+  ├── landing.html             ← Public landing page
+  └── index.html               ← Kanban board dashboard UI
 ```
 
 ---
@@ -213,7 +214,8 @@ docker compose up --build
 
 | URL | Açıklama |
 |-----|----------|
-| [http://localhost:8000](http://localhost:8000) | 🎨 Kanban Board UI |
+| [http://localhost:8000](http://localhost:8000) | 🏠 Landing page |
+| [http://localhost:8000/dashboard](http://localhost:8000/dashboard) | 🎨 Kanban Board UI |
 | [http://localhost:8000/api/docs](http://localhost:8000/api/docs) | 📖 Swagger API Docs |
 | [http://localhost:8000/api/redoc](http://localhost:8000/api/redoc) | 📘 ReDoc API Docs |
 | [http://localhost:8000/api/health](http://localhost:8000/api/health) | 💚 Health Check |

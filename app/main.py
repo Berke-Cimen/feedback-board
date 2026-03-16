@@ -77,12 +77,20 @@ app.include_router(feedbacks.router)
 # ── Frontend Static Files ────────────────────────────────────────────────────
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+LANDING_PAGE = FRONTEND_DIR / "landing.html"
+DASHBOARD_PAGE = FRONTEND_DIR / "index.html"
 
 
 @app.get("/", include_in_schema=False)
 async def serve_frontend():
-    """Serve the Kanban board frontend."""
-    return FileResponse(FRONTEND_DIR / "index.html")
+    """Serve the public landing page."""
+    return FileResponse(LANDING_PAGE)
+
+
+@app.get("/dashboard", include_in_schema=False)
+async def serve_dashboard():
+    """Serve the authenticated dashboard frontend."""
+    return FileResponse(DASHBOARD_PAGE)
 
 
 # Mount static assets if any exist in the future

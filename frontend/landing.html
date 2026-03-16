@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feedback Board | Landing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#10212b',
+                        mist: '#eef6f7',
+                        coral: '#ef6c57',
+                        sea: '#0f766e',
+                        gold: '#c58b2a',
+                    },
+                    boxShadow: {
+                        float: '0 24px 80px rgba(16, 33, 43, 0.16)',
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            background:
+                radial-gradient(circle at top left, rgba(239, 108, 87, 0.18), transparent 32%),
+                radial-gradient(circle at 80% 20%, rgba(15, 118, 110, 0.16), transparent 28%),
+                linear-gradient(180deg, #f7fbfb 0%, #eef6f7 52%, #ffffff 100%);
+        }
+
+        .grid-glow {
+            background-image:
+                linear-gradient(rgba(16, 33, 43, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 33, 43, 0.05) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rise {
+            animation: rise 0.45s ease-out both;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-ink">
+    <div class="absolute inset-0 grid-glow opacity-60 pointer-events-none"></div>
+
+    <header class="relative z-10">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
+            <a href="/" class="flex items-center gap-3 text-lg font-semibold tracking-tight">
+                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-white shadow-lg">🗳️</span>
+                <span>Feedback Board</span>
+            </a>
+            <nav class="flex items-center gap-3 text-sm font-medium">
+                <a href="/dashboard" class="rounded-full border border-ink/10 bg-white/80 px-4 py-2 backdrop-blur hover:border-ink/20">Dashboard</a>
+                <a href="/dashboard?modal=login" class="rounded-full bg-ink px-4 py-2 text-white hover:bg-sea">Giriş Yap</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <section class="mx-auto grid max-w-7xl gap-12 px-6 pb-16 pt-8 lg:grid-cols-[1.15fr_0.85fr] lg:px-10 lg:pb-24 lg:pt-12">
+            <div class="rise">
+                <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-sea/15 bg-white/75 px-4 py-2 text-sm text-sea shadow-sm backdrop-blur">
+                    Yol haritasını tek yerde topla, oylamayı görünür kıl.
+                </div>
+                <h1 class="max-w-3xl text-5xl font-black tracking-tight text-ink sm:text-6xl">
+                    Ürün geri bildirimlerini landing sayfadan başlat,
+                    <span class="text-sea">dashboard içinde yönet.</span>
+                </h1>
+                <p class="mt-6 max-w-2xl text-lg leading-8 text-ink/70">
+                    Kullanıcı önerilerini topla, en çok istenen işleri öne çıkar ve admin olarak durum akışını tek panelden yönet.
+                    Ana sayfa artık tanıtım ve yönlendirme için ayrıldı; operasyon ekranı ayrı dashboard route'unda çalışır.
+                </p>
+
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <a href="/dashboard" class="rounded-2xl bg-coral px-6 py-4 text-center text-base font-semibold text-white shadow-float transition hover:-translate-y-0.5 hover:bg-[#db5d49]">
+                        Dashboard'a Git
+                    </a>
+                    <a href="/dashboard?modal=register" class="rounded-2xl border border-ink/10 bg-white/90 px-6 py-4 text-center text-base font-semibold text-ink transition hover:border-ink/20 hover:bg-white">
+                        Ücretsiz Hesap Aç
+                    </a>
+                </div>
+
+                <dl class="mt-12 grid gap-4 sm:grid-cols-3">
+                    <div class="rounded-3xl border border-white/70 bg-white/80 p-5 shadow-sm backdrop-blur">
+                        <dt class="text-sm text-ink/55">Oylama</dt>
+                        <dd class="mt-2 text-3xl font-black text-ink">Tek tık</dd>
+                    </div>
+                    <div class="rounded-3xl border border-white/70 bg-white/80 p-5 shadow-sm backdrop-blur">
+                        <dt class="text-sm text-ink/55">Takip</dt>
+                        <dd class="mt-2 text-3xl font-black text-ink">5 durum</dd>
+                    </div>
+                    <div class="rounded-3xl border border-white/70 bg-white/80 p-5 shadow-sm backdrop-blur">
+                        <dt class="text-sm text-ink/55">Yetki</dt>
+                        <dd class="mt-2 text-3xl font-black text-ink">Admin akışı</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="rise lg:pt-10" style="animation-delay: 0.12s;">
+                <div class="overflow-hidden rounded-[32px] border border-white/70 bg-white/85 p-6 shadow-float backdrop-blur">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-sea">Preview</p>
+                            <h2 class="mt-2 text-2xl font-bold">Dashboard akışı</h2>
+                        </div>
+                        <span class="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-ink/70">Canlı durum yönetimi</span>
+                    </div>
+                    <div class="mt-6 space-y-4">
+                        <div class="rounded-3xl bg-[#f8fafc] p-4">
+                            <div class="mb-3 flex items-center justify-between">
+                                <span class="text-sm font-semibold text-ink">Açık</span>
+                                <span class="rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-700">12</span>
+                            </div>
+                            <div class="rounded-2xl bg-white p-4 shadow-sm">
+                                <div class="mb-2 flex items-start justify-between gap-3">
+                                    <span class="rounded-full bg-orange-100 px-2.5 py-1 text-xs font-semibold text-orange-700">İyileştirme</span>
+                                    <span class="text-sm font-semibold text-sea">128 oy</span>
+                                </div>
+                                <h3 class="text-base font-semibold">Mobil görünümde filtre çubuğunu sabitle</h3>
+                                <p class="mt-2 text-sm leading-6 text-ink/60">Kullanıcılar uzun board listelerinde filtrelere hızlı geri dönmek istiyor.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <div class="rounded-3xl bg-[#fff7ed] p-4">
+                                <p class="text-sm font-semibold text-ink">İncelemede</p>
+                                <p class="mt-2 text-sm text-ink/65">Yüksek oylu istekler hızlıca ayrıştırılır.</p>
+                            </div>
+                            <div class="rounded-3xl bg-[#ecfdf5] p-4">
+                                <p class="text-sm font-semibold text-ink">Tamamlandı</p>
+                                <p class="mt-2 text-sm text-ink/65">Teslim edilen işler kapanan loop olarak görünür.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const dashboardLink = document.querySelector('a[href="/dashboard"]');
+        const authLinks = document.querySelectorAll('a[href^="/dashboard?"]');
+        const currentUser = JSON.parse(localStorage.getItem('fb_user') || 'null');
+
+        if (currentUser && dashboardLink) {
+            dashboardLink.textContent = `${currentUser.full_name.split(' ')[0]} icin dashboard`;
+        }
+
+        authLinks.forEach((link) => {
+            if (currentUser) {
+                const url = new URL(link.href, window.location.origin);
+                link.href = '/dashboard';
+                if (url.searchParams.get('modal') === 'register') {
+                    link.textContent = 'Dashboardi Ac';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

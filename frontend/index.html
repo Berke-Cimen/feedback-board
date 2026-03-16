@@ -50,8 +50,14 @@
         <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <!-- Logo -->
             <div class="flex items-center gap-3">
-                <span class="text-2xl">🗳️</span>
-                <h1 class="text-lg font-bold text-gray-900">Feedback Board</h1>
+                <a href="/" class="flex items-center gap-3 group">
+                    <span class="text-2xl">🗳️</span>
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gray-400 group-hover:text-brand-600 transition">Home</p>
+                        <h1 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 transition">Feedback Board</h1>
+                    </div>
+                </a>
+                <a href="/dashboard" class="hidden sm:inline-flex px-3 py-1.5 text-xs font-medium rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Dashboard</a>
             </div>
 
             <!-- Search -->
@@ -68,10 +74,12 @@
             <!-- Auth Buttons -->
             <div class="flex items-center gap-3">
                 <div id="authButtons" class="flex items-center gap-2">
+                    <a href="/" class="hidden sm:inline-flex px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition">Ana Sayfa</a>
                     <button onclick="openModal('login')" class="px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 transition">Giriş Yap</button>
                     <button onclick="openModal('register')" class="px-4 py-2 text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 rounded-lg transition">Kayıt Ol</button>
                 </div>
                 <div id="userMenu" class="hidden items-center gap-3">
+                    <a href="/" class="hidden sm:inline-flex px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition">Ana Sayfa</a>
                     <button onclick="openModal('feedback')" class="px-4 py-2 text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 rounded-lg transition flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         Yeni Geri Bildirim
@@ -196,7 +204,7 @@
     <footer class="bg-white border-t border-gray-200 py-3 text-center text-xs text-gray-400">
         Built with ❤️ using FastAPI + Tailwind CSS —
         <a href="/api/docs" class="text-brand-600 hover:underline">API Docs</a> ·
-        <a href="https://github.com" class="text-brand-600 hover:underline" target="_blank">GitHub</a>
+        <a href="https://github.com/Berke-Cimen/feedback-board" class="text-brand-600 hover:underline" target="_blank" rel="noreferrer">GitHub</a>
     </footer>
 </div>
 
@@ -375,6 +383,8 @@ let state = {
     category: '',
 };
 
+const initialModal = new URLSearchParams(window.location.search).get('modal');
+
 // ── Category Config ──────────────────────────────────────────────────────
 const CATEGORIES = {
     feature:     { label: '✨ Özellik', bg: 'bg-blue-100', text: 'text-blue-700' },
@@ -425,6 +435,7 @@ function logout() {
     localStorage.removeItem('fb_user');
     updateAuthUI();
     loadFeedbacks();
+    closeModal();
     showToast('Çıkış yapıldı 👋');
 }
 
@@ -795,6 +806,10 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
 
 // ── Modal ────────────────────────────────────────────────────────────────
 function openModal(type) {
+    if (type === 'feedback' && !state.user) {
+        setModalQuery('login');
+        type = 'login';
+    }
     const overlay = document.getElementById('modalOverlay');
     overlay.classList.remove('hidden');
     overlay.classList.add('flex');
@@ -802,6 +817,7 @@ function openModal(type) {
         document.getElementById(m + 'Modal').classList.add('hidden');
     });
     document.getElementById(type + 'Modal').classList.remove('hidden');
+    setModalQuery(type);
 }
 
 function switchModal(type) {
@@ -809,14 +825,28 @@ function switchModal(type) {
         document.getElementById(m + 'Modal').classList.add('hidden');
     });
     document.getElementById(type + 'Modal').classList.remove('hidden');
+    setModalQuery(type);
 }
 
 function closeModal() {
     const overlay = document.getElementById('modalOverlay');
     overlay.classList.add('hidden');
     overlay.classList.remove('flex');
+    clearModalQuery();
     // Reset error messages
     document.querySelectorAll('[id$="Error"]').forEach(el => el.classList.add('hidden'));
+}
+
+function setModalQuery(type) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('modal', type);
+    window.history.replaceState({}, '', url);
+}
+
+function clearModalQuery() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('modal');
+    window.history.replaceState({}, '', url);
 }
 
 function showDetailError(message) {
@@ -860,6 +890,14 @@ document.addEventListener('keydown', (e) => {
 updateAuthUI();
 refreshCurrentUser();
 loadFeedbacks();
+
+if (initialModal && ['login', 'register', 'feedback'].includes(initialModal)) {
+    if (initialModal === 'feedback' && !state.user) {
+        openModal('login');
+    } else {
+        openModal(initialModal);
+    }
+}
 </script>
 
 </body>
